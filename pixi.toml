@@ -12,7 +12,7 @@ evdev = ">=2.0,<3"  # prebuilt; from PyPI it is a source build that needs a C co
 
 [pypi-dependencies]
 # The same LeRobot version and extras as so_arm_lerobot, so both workspaces share downloaded packages.
-lerobot = { version = "==0.7.0", extras = ["feetech", "core_scripts", "training", "diffusion", "smolvla"] }
+lerobot = { version = "==0.7.0", extras = ["feetech", "intelrealsense", "core_scripts", "training", "diffusion", "smolvla"] }
 lerobot_robot_elbo = { path = "plugin", editable = true }  # the elbo_follower and elbo_leader types
 foxglove-sdk = ">=0.25,<1"  # live 3D twin of both arms in the Foxglove app
 
