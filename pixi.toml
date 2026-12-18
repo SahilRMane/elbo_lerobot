@@ -8,6 +8,7 @@ platforms = ["linux-64"]
 python = "3.12.*"
 ffmpeg = ">=7,<9"  # TorchCodec video decoding for recorded datasets
 pytest = ">=8,<9"
+evdev = ">=2.0,<3"  # prebuilt; from PyPI it is a source build that needs a C compiler (pynput -> evdev)
 
 [pypi-dependencies]
 # The same LeRobot version and extras as so_arm_lerobot, so both workspaces share downloaded packages.
@@ -22,7 +23,8 @@ scripts = ["scripts/local_env.sh"]
 
 # Everything else that names another folder is set once here.
 [activation.env]
-ELBO_ROS_WS = "$HOME/Projects/elbo"  # the Elbo ROS workspace: it owns the calibrator and the follower's calibration
+# ELBO_ROS_WS (the Elbo ROS workspace, which owns the calibrator and the follower's calibration) defaults to
+# ~/Projects/elbo in scripts/local_env.sh, so local.env can override it: pixi applies this table after the scripts.
 ELBO_TWIN = "1"  # the follower shows itself in the Foxglove app (through `pixi run ui` when that runs); "0" turns that off
 
 [tasks.test]
